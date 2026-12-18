@@ -27,12 +27,8 @@ export function defaultCachePath() {
 }
 
 export function formatMissingCliMessage(platform = process.platform) {
-  const installCmd =
-    platform === "win32"
-      ? "irm https://antigravity.google/cli/install.ps1 | iex"
-      : "curl -fsSL https://antigravity.google/cli/install.sh | bash";
   const shellName = platform === "win32" ? "PowerShell" : "终端";
-  return `未找到 agy CLI。请先在 ${shellName} 运行：${installCmd} ，然后运行 agy 完成登录，再点击「重试」。`;
+  return `未找到 agy CLI。请先访问 https://antigravity.google/cli 按官方指引在 ${shellName} 安装，再运行 agy 完成登录并点击「重试」。`;
 }
 
 export function resolveBinaryCandidates({

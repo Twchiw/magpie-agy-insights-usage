@@ -353,7 +353,7 @@ describe("agy binary resolution and missing-CLI guidance", () => {
     assert.equal(inputEnv.AGY_CLI_DISABLE_AUTO_UPDATE, "false");
   });
 
-  it("rejects with AgyNotFoundError and platform-specific install command when all candidates are ENOENT", async () => {
+  it("rejects with AgyNotFoundError and official CLI install page guidance when all candidates are ENOENT", async () => {
     const enoentExec = (_bin, _args, _opts, cb) => {
       const err = new Error("spawn agy ENOENT");
       err.code = "ENOENT";
@@ -372,7 +372,8 @@ describe("agy binary resolution and missing-CLI guidance", () => {
       (err) => {
         assert.equal(err instanceof AgyNotFoundError, true);
         assert.equal(err.code, "AGY_NOT_FOUND");
-        assert.match(err.message, /irm https:\/\/antigravity\.google\/cli\/install\.ps1 \| iex/);
+        assert.match(err.message, /https:\/\/antigravity\.google\/cli/);
+        assert.match(err.message, /PowerShell/);
         return true;
       },
     );
@@ -389,7 +390,8 @@ describe("agy binary resolution and missing-CLI guidance", () => {
       (err) => {
         assert.equal(err instanceof AgyNotFoundError, true);
         assert.equal(err.code, "AGY_NOT_FOUND");
-        assert.match(err.message, /curl -fsSL https:\/\/antigravity\.google\/cli\/install\.sh \| bash/);
+        assert.match(err.message, /https:\/\/antigravity\.google\/cli/);
+        assert.match(err.message, /终端/);
         return true;
       },
     );

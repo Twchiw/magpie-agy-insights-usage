@@ -1,6 +1,6 @@
 {
   "name": "magpie-agy-insights-usage",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Read-only Magpie Overview usage card for Google Antigravity (agy) via official `agy usage --json` CLI, with hardcoded ToS compliance guards.",
   "type": "module",
   "main": "./index.mjs",
