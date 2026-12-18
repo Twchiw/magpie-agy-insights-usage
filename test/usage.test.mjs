@@ -325,6 +325,34 @@ describe("agy binary resolution and missing-CLI guidance", () => {
     ]);
   });
 
+  it("passes AGY_CLI_DISABLE_AUTO_UPDATE=true while preserving existing env vars", async () => {
+    const inputEnv = {
+      PATH: "C:\\Windows\\System32",
+      LOCALAPPDATA: "C:\\Users\\demo\\AppData\\Local",
+      AGY_CLI_DISABLE_AUTO_UPDATE: "false",
+    };
+    let capturedOpts = null;
+
+    const stdout = await execOfficialAgyUsage({
+      platform: "win32",
+      env: inputEnv,
+      home: "C:\\Users\\demo",
+      fileExists: () => false,
+      runExecFile: (_bin, _args, opts, cb) => {
+        capturedOpts = opts;
+        cb(null, SAMPLE_STDOUT, "");
+      },
+    });
+
+    assert.equal(stdout, SAMPLE_STDOUT);
+    assert.equal(capturedOpts.windowsHide, true);
+    assert.equal(capturedOpts.env.AGY_CLI_DISABLE_AUTO_UPDATE, "true");
+    assert.equal(capturedOpts.env.PATH, "C:\\Windows\\System32");
+    assert.equal(capturedOpts.env.LOCALAPPDATA, "C:\\Users\\demo\\AppData\\Local");
+    // Ensure caller's env object was not mutated.
+    assert.equal(inputEnv.AGY_CLI_DISABLE_AUTO_UPDATE, "false");
+  });
+
   it("rejects with AgyNotFoundError and platform-specific install command when all candidates are ENOENT", async () => {
     const enoentExec = (_bin, _args, _opts, cb) => {
       const err = new Error("spawn agy ENOENT");

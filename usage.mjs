@@ -65,6 +65,12 @@ export function execOfficialAgyUsage({
   runExecFile = execFile,
 } = {}) {
   const candidates = resolveBinaryCandidates({ platform, env, home, fileExists });
+  const execEnv = {
+    ...env,
+    // Disable agy's 15-minute background auto-updater during silent polling so it
+    // does not spawn an unhidden console child process (Windows Terminal flash).
+    AGY_CLI_DISABLE_AUTO_UPDATE: "true",
+  };
   return new Promise((resolve, reject) => {
     const attempt = (index) => {
       const bin = candidates[index];
@@ -76,6 +82,7 @@ export function execOfficialAgyUsage({
           windowsHide: true,
           timeout: COMPLIANCE.execTimeoutMs,
           maxBuffer: COMPLIANCE.maxStdoutBytes,
+          env: execEnv,
         },
         (err, stdout, stderr) => {
           if (!err) {
